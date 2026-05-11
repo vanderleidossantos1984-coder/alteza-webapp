@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Alteza Real</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0f;font-family:'Segoe UI',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px 40px}
+.header{text-align:center;margin-bottom:28px;padding-top:10px}
+.crown{font-size:48px;display:block;margin-bottom:8px;filter:drop-shadow(0 0 12px gold);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 8px gold)}50%{filter:drop-shadow(0 0 20px gold)}}
+.title{font-size:22px;font-weight:700;color:#f0d060;letter-spacing:2px;text-transform:uppercase;text-shadow:0 0 20px rgba(240,208,96,.5)}
+.subtitle{font-size:13px;color:#888;margin-top:6px;letter-spacing:1px}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,#f0d060,transparent);margin:14px auto}
+.grupos-lista{width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px}
+.grupo-btn{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:14px;text-decoration:none;cursor:pointer;width:100%;transition:all .2s ease}
+.grupo-btn:active{transform:scale(.97)}
+.btn-left{display:flex;align-items:center;gap:14px}
+.btn-emoji{font-size:26px;line-height:1}
+.btn-info{text-align:left}
+.btn-nome{font-size:16px;font-weight:700;color:#fff;letter-spacing:.5px}
+.btn-apelido{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.btn-arrow{font-size:18px;color:rgba(255,255,255,.5)}
+.cor-dourado{background:linear-gradient(135deg,#b8860b,#daa520,#b8860b);box-shadow:0 4px 20px rgba(218,165,32,.4);border:1px solid rgba(255,215,0,.3)}
+.cor-roxo{background:linear-gradient(135deg,#4a0080,#7b2fbe,#4a0080);box-shadow:0 4px 20px rgba(123,47,190,.4);border:1px solid rgba(180,100,255,.3)}
+.cor-vermelho{background:linear-gradient(135deg,#8b0000,#cc2200,#8b0000);box-shadow:0 4px 20px rgba(204,34,0,.4);border:1px solid rgba(255,80,80,.3)}
+.cor-azul{background:linear-gradient(135deg,#003580,#0055cc,#003580);box-shadow:0 4px 20px rgba(0,85,204,.4);border:1px solid rgba(80,150,255,.3)}
+.cor-verde{background:linear-gradient(135deg,#004d00,#1a8c1a,#004d00);box-shadow:0 4px 20px rgba(26,140,26,.4);border:1px solid rgba(80,200,80,.3)}
+.cor-laranja{background:linear-gradient(135deg,#8b4500,#cc6600,#8b4500);box-shadow:0 4px 20px rgba(204,102,0,.4);border:1px solid rgba(255,150,50,.3)}
+.cor-rosa{background:linear-gradient(135deg,#8b0050,#cc0077,#8b0050);box-shadow:0 4px 20px rgba(204,0,119,.4);border:1px solid rgba(255,100,180,.3)}
+.cor-cinza{background:linear-gradient(135deg,#2a2a2a,#444,#2a2a2a);box-shadow:0 4px 20px rgba(100,100,100,.3);border:1px solid rgba(150,150,150,.2)}
+.footer{margin-top:28px;text-align:center;color:#444;font-size:11px;letter-spacing:1px}
+.loading{color:#888;text-align:center;padding:40px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="header">
+<span class="crown">👑</span>
+<div class="title">Alteza Real</div>
+<div class="subtitle">Escolha seu espaço</div>
+<div class="divider"></div>
+</div>
+<div class="grupos-lista" id="lista">
+<div class="loading">Carregando grupos...</div>
+</div>
+<div class="footer">REDE REIS E RAINHAS</div>
+<script>
+const tg=window.Telegram.WebApp;
+tg.expand();
+tg.setHeaderColor('#0a0a0f');
+tg.setBackgroundColor('#0a0a0f');
+function carregarGrupos(){
+const lista=document.getElementById('lista');
+try{
+const params=new URLSearchParams(window.location.search);
+const dadosRaw=params.get('grupos');
+if(!dadosRaw){lista.innerHTML='<div class="loading">Nenhum grupo disponivel.</div>';return;}
+const grupos=JSON.parse(decodeURIComponent(dadosRaw));
+if(!grupos||grupos.length===0){lista.innerHTML='<div class="loading">Nenhum grupo disponivel.</div>';return;}
+lista.innerHTML='';
+grupos.forEach(g=>{
+const btn=document.createElement('a');
+btn.href=g.link||'#';
+btn.target='_blank';
+btn.className=`grupo-btn cor-${g.cor||'cinza'}`;
+btn.innerHTML=`<div class="btn-left"><span class="btn-emoji">${g.emoji||'👥'}</span><div class="btn-info"><div class="btn-nome">${g.nome}</div><div class="btn-apelido">${g.apelido?g.apelido.toUpperCase():''}</div></div></div><span class="btn-arrow">›</span>`;
+lista.appendChild(btn);
+});
+}catch(e){lista.innerHTML='<div class="loading">Erro ao carregar.</div>';}
+}
+carregarGrupos();
+</script>
+</body>
+</html>
